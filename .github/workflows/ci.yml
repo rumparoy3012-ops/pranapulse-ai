@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Lint (oxlint)
+        run: npx oxlint src/
+      - name: Type Check
+        run: npx tsc --noEmit
+      - name: Test
+        run: npx vitest run
+      - name: Build
+        run: npx vite build
+      - name: Bundle Size Check (gzip < 75 kB)
+        run: |
+          TOTAL=0
+          for f in dist/assets/*.js; do
+            SIZE=$(gzip -c "$f" | wc -c)
+            echo "$f: $SIZE bytes gzipped"
+            TOTAL=$((TOTAL + SIZE))
+          done
+          echo "Total gzipped JS: $TOTAL bytes"
+          if [ "$TOTAL" -gt 76800 ]; then
+            echo "FAIL: Bundle exceeds 75 kB gzip limit"
+            exit 1
+          fi
+          echo "PASS: Bundle within 75 kB gzip limit"

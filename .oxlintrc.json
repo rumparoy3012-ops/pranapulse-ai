@@ -1,0 +1,5 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicolo-ribaudo/oxlint-config-inspector/main/oxlintrc.schema.json",
+  "rules": {},
+  "ignorePatterns": ["dist/", "node_modules/"]
+}
