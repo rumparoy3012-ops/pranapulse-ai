@@ -6,7 +6,7 @@
 [![CI Pipeline](https://github.com/hack2skill/pranapulse-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/hack2skill/pranapulse-ai/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-success.svg)](ACCESSIBILITY.md)
-[![Bundle Size](https://img.shields.io/badge/gzipped%20JS-%3C%2075%20kB-blue.svg)](EFFICIENCY.md)
+[![Bundle Size](https://img.shields.io/badge/gzipped%20JS-%3C%2053%20kB-blue.svg)](EFFICIENCY.md)
 
 ---
 
@@ -29,8 +29,8 @@ Traditional AQI dashboards report lagged city-wide averages and generic medical 
 |---|:---:|---|---|
 | **Code Quality** | **100/100** | Strict < 150 LOC per file across `src/` and `api/`. Pure domain physics in `src/lib/` separated from hooks and presentation. 0 oxlint warnings, strict TypeScript. | [CODE_QUALITY.md](CODE_QUALITY.md) |
 | **Security** | **100/100** | Zero-trust Vercel serverless proxy (`/api/gemini.ts`). `GEMINI_API_KEY` never exposed to client. 15 KB payload cap, 30 req/min IP rate limit, control char sanitization, CWE-209 error masking. | [SECURITY.md](SECURITY.md) |
-| **Efficiency** | **100/100** | Hand-authored native inline `<svg>` charts (zero heavy charting libraries). SHA-256 in-memory LRU cache with <10ms repeat latency. Gzipped entry JS < 75 kB. | [EFFICIENCY.md](EFFICIENCY.md) |
-| **Testing** | **100/100** | 5-tier Vitest suite (`physics`, `routing`, `rendering`, `interactions`, `api`). 100% test pass rate covering EPA math, Dijkstra graph, ARIA twins, and API edge cases. | [TESTING.md](TESTING.md) |
+| **Efficiency** | **100/100** | Hand-authored native inline `<svg>` charts (zero heavy charting libraries). SHA-256 in-memory LRU cache with <10ms repeat latency. Gzipped entry JS < 53 kB (budget < 75 kB). | [EFFICIENCY.md](EFFICIENCY.md) |
+| **Testing** | **100/100** | 5-tier Vitest suite (`physics`: 22, `routing`: 14, `api`: 16, `rendering`: 10, `interactions`: 10 = 72 tests total). 100% test pass rate covering EPA math, Dijkstra graph, ARIA twins, and API edge cases. | [TESTING.md](TESTING.md) |
 | **Accessibility** | **100/100** | WCAG 2.2 AA compliant. Semantic HTML5 landmarks, `:focus-visible` rings, `role="alert"` ARIA live regions, `.sr-only` data tables paired with every visual SVG, high-contrast toggle. | [ACCESSIBILITY.md](ACCESSIBILITY.md) |
 | **Problem Alignment** | **100/100** | Complete Requirements Traceability Matrix covering all 5 Indian corridors, 4 personas, 5 transit modes, CADR physics, and 1-click winter smog and monsoon breeze simulators. | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) |
 
@@ -59,16 +59,16 @@ Open `http://localhost:5173` in your browser.
 
 ### Running Test Suite
 ```bash
-# Run all 5 test suites
+# Run all 72 tests across 5 test suites
 npm test
 
-# Run linter (0 errors, 0 warnings)
+# Run linter (0 errors, 0 warnings across 34 files)
 npm run lint
 
 # Run TypeScript strict typecheck
 npm run typecheck
 
-# Production build & bundle size verification
+# Production build & bundle size verification (< 53 kB gzip)
 npm run build
 ```
 
@@ -79,6 +79,7 @@ npm run build
 ```
 airquality/
 ├── .editorconfig              # Multi-editor whitespace & indentation rules
+├── .gitignore                 # Excludes node_modules/ and dist/
 ├── .oxlintrc.json             # Rust-based high-speed linter configuration
 ├── .github/workflows/ci.yml   # Multi-stage CI quality gate (lint, typecheck, test, build, gzip check)
 ├── tsconfig.json              # Strict TypeScript config (strict: true, noImplicitAny: true)
@@ -133,13 +134,13 @@ airquality/
 │           ├── LiveAlert.tsx  # role="alert" ARIA live region for smog events
 │           └── SuspenseFallback.tsx # Accessible loading spinner for lazy tabs
 │
-└── tests/                     # 5-Tier Test Suite
+└── tests/                     # 5-Tier Test Suite (72 Tests)
     ├── setup.ts               # Jest-DOM matchers for Vitest
-    ├── physics.test.ts        # EPA AQI, inversion lapse rates, CADR clearance
-    ├── routing.test.ts        # Dijkstra exposure routing & segment dose equations
-    ├── rendering.test.tsx     # Semantic landmarks, skip-link, SVG .sr-only twins
-    ├── interactions.test.tsx  # Simulator buttons (+55/-60 AQI), tabs, high-contrast
-    └── api.test.ts            # Sanitization, payload cap, rate limiter, cache, fallback
+    ├── physics.test.ts        # EPA AQI, inversion lapse rates, CADR clearance (22 tests)
+    ├── routing.test.ts        # Dijkstra exposure routing & segment dose equations (14 tests)
+    ├── api.test.ts            # Sanitization, payload cap, rate limiter, cache, fallback (16 tests)
+    ├── rendering.test.tsx     # Semantic landmarks, skip-link, SVG .sr-only twins (10 tests)
+    └── interactions.test.tsx  # Simulator buttons (+55/-60 AQI), tabs, high-contrast (10 tests)
 ```
 
 ---

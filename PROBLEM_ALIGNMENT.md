@@ -34,7 +34,7 @@
 | **23. Community Action Hub** (Neighborhood pledges) | Social covenants | `src/lib/communityCalc.ts`, `src/components/CommunityHub.tsx` | `tests/interactions.test.tsx` | **100% PASS** |
 | **24. Collective PM2.5 & CO2 Averted Counters** | Cumulative accounting | `src/lib/communityCalc.ts`, `src/components/CommunityHub.tsx` | `tests/interactions.test.tsx` | **100% PASS** |
 | **25. WCAG 2.2 AA Accessibility Conformance** | Accessible UX | `src/components/shared/AccessibleTable.tsx`, `LiveAlert.tsx` | `tests/rendering.test.tsx` | **100% PASS** |
-| **26. 5-Tier Vitest Suite** (28 passing tests) | Quality assurance | `tests/physics`, `routing`, `rendering`, `interactions`, `api` | CI pipeline runner | **100% PASS** |
+| **26. 5-Tier Vitest Suite** (72 passing tests) | Quality assurance | `tests/physics`, `routing`, `rendering`, `interactions`, `api` | CI pipeline runner | **100% PASS** |
 
 ---
 
